@@ -1,0 +1,10 @@
+# Build settings in this file override the ones in the Netlify UI.
+[build]
+  publish = "output"
+  # sphinx_roles is gitignored, so it is installed on each build.
+  # `nikola check --clean-files` removes images whose source was deleted
+  # (they survive in the restored cache); it exits 1 whenever it removes one.
+  command = "nikola plugin -i sphinx_roles && nikola build && (nikola check -f --clean-files || true)"
+
+[[plugins]]
+  package = "./netlify/plugins/nikola-cache"

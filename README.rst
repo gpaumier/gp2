@@ -120,3 +120,7 @@ Building for deployment
 * Set up the `local build container <https://github.com/netlify/build-image#available-images>`__
 
 * Make sure the site config in Netlify has the GIT_LFS_ENABLED environment variable set to true (`source <https://answers.netlify.com/t/builds-fail-after-new-commit-to-git-lfs/1362/7>`__)
+
+* Build settings live in ``netlify.toml``, which overrides the ones in the Netlify UI.
+
+* The local build plugin ``netlify/plugins/nikola-cache`` keeps ``output/images`` and ``.doit.db`` in Netlify's build cache, so a deploy only regenerates the responsive images whose source changed. It restores them before the build and saves them after a successful build; a failed build leaves the cache as it was.
