@@ -123,6 +123,12 @@ Building for deployment
 
 * Build settings live in ``netlify.toml``, which overrides the ones in the Netlify UI.
 
+* Netlify deploys only the ``production`` branch (no branch deploys, no Deploy Previews). To release, push ``main`` and move ``production`` to the same commit in one command::
+
+      git push origin main main:production
+
+  Git refuses the ``production`` update unless it is a fast-forward, so it never overwrites production.
+
 * The local build plugin ``netlify/plugins/nikola-cache`` keeps ``output/images`` and ``.doit.db`` in Netlify's build cache, so a deploy only regenerates the responsive images whose source changed. It restores them before the build and saves them after a successful build; a failed build leaves the cache as it was.
 
 * Use "Retry without cache" in the Netlify UI after changing ``plugins/scale_images_multiple.py``, or upgrading Pillow or Nikola: doit does not track those, so cached images would be kept as they are. Also after lowering the Python version in ``runtime.txt`` below 3.13: the cached ``.doit.db`` becomes unreadable and builds fail until the cache is cleared.
